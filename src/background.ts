@@ -10,7 +10,11 @@ import { currentRules, local, session, settings, type Local } from "./storage.ts
 
 type Disposition = `${chrome.omnibox.OnInputEnteredDisposition}`;
 
-type Doomed = { tab: chrome.tabs.Tab; id: number; idleMs: number };
+interface Doomed {
+  tab: chrome.tabs.Tab;
+  id: number;
+  idleMs: number;
+}
 
 const PRESENCE_SECONDS = 10 * 60;
 const DISMISS_THRESHOLD_FOR = 14 * DAY;
@@ -65,8 +69,6 @@ async function openTabs() {
     tab.id === undefined || tab.url === undefined ? [] : [{ id: tab.id, url: tab.url }],
   );
 }
-
-// ---------------------------------------------------------------- sweeping
 
 chrome.alarms.onAlarm.addListener((alarm) => {
   if (alarm.name === "tick") void serial(tick);
@@ -175,8 +177,6 @@ async function archiveTabs(
   return { at: now, count: entries.length };
 }
 
-// ---------------------------------------------------------------- tab events
-
 chrome.tabs.onActivated.addListener(({ tabId, windowId }) => {
   void serial(async () => {
     const { ebbSaw, activeByWindow } = await session.get("ebbSaw", "activeByWindow");
@@ -254,7 +254,11 @@ function noticeUrl(tabId: number, url: string) {
   });
 }
 
-type Watched = { urls: Set<string>; keptIds: Set<number>; waiting: Set<string> };
+interface Watched {
+  urls: Set<string>;
+  keptIds: Set<number>;
+  waiting: Set<string>;
+}
 
 let watchedCache: Promise<Watched> | undefined;
 
@@ -280,8 +284,6 @@ chrome.storage.onChanged.addListener((changes, area) => {
 
   if (changes.keptTabs || changes.keptSites) refreshMenus();
 });
-
-// ---------------------------------------------------------------- reopening
 
 async function reopen(url: string, disposition: Disposition, active = true) {
   if (disposition === "currentTab") {
@@ -314,8 +316,6 @@ async function renderBadge() {
   const { unseen } = await local.get("unseen");
   await chrome.action.setBadgeText({ text: unseen > 0 ? String(unseen) : "" });
 }
-
-// ---------------------------------------------------------------- keeping
 
 const MENU = { tab: "keep-tab", site: "keep-site" } as const;
 
@@ -387,8 +387,6 @@ async function keepSite(site: string, kept: boolean) {
   await settings.set({ keptSites: next });
 }
 
-// ---------------------------------------------------------------- suggestions
-
 async function accept(suggestion: Suggestion) {
   if (suggestion.kind === "threshold") await settings.set({ thresholdMs: suggestion.to });
   else await keepSite(suggestion.site, true);
@@ -403,8 +401,6 @@ async function dismiss(suggestion: Suggestion) {
         : { ...dismissed, sites: [...dismissed.sites, suggestion.site] },
   });
 }
-
-// ---------------------------------------------------------------- messages
 
 type Requests = { [R in Request as R["type"]]: R };
 
@@ -454,8 +450,6 @@ chrome.commands.onCommand.addListener((command, tab) => {
   if (command === "clear-window" && windowId !== undefined)
     void serial(() => clearWindow(windowId));
 });
-
-// ---------------------------------------------------------------- address bar
 
 void chrome.omnibox.setDefaultSuggestion({ description: t.searchArchived });
 

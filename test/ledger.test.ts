@@ -1,6 +1,6 @@
 import { expect, test } from "vite-plus/test";
-import { EMPTY_LEDGER, ledgerAtInstall, observe, prune } from "../src/ledger.ts";
-import { DAY, HOUR, MINUTE, RULES, age } from "../src/rules.ts";
+import { EMPTY_LEDGER, ledgerAtInstall, observe, prune } from "#/ledger.ts";
+import { DAY, HOUR, MINUTE, RULES, age } from "#/rules.ts";
 
 const t0 = Date.parse("2026-10-12T09:00:00Z");
 

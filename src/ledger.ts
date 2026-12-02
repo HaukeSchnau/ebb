@@ -2,7 +2,10 @@ import { MINUTE, type Gap } from "./rules.ts";
 
 // presentAt only advances on ticks where you're at the computer, so sleep,
 // quitting Helium and walking away all show up as a hole between two ticks.
-export type Ledger = { presentAt: number | null; gaps: Gap[] };
+export interface Ledger {
+  presentAt: number | null;
+  gaps: Gap[];
+}
 
 export const EMPTY_LEDGER: Ledger = { presentAt: null, gaps: [] };
 

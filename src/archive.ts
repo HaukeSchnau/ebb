@@ -3,10 +3,20 @@ import { siteOf } from "./rules.ts";
 /** How a tab got into the archive. Entries from before 0.3 have no `via`, and those were all `auto`. */
 export type Via = "auto" | "clear";
 
-export type Entry = { url: string; title: string; archivedAt: number; idleMs: number; via?: Via };
+export interface Entry {
+  url: string;
+  title: string;
+  archivedAt: number;
+  idleMs: number;
+  via?: Via;
+}
 
 /** Tabs archived by the same tick or the same Clear window share `archivedAt`. */
-export type Sweep = { at: number; via: Via; entries: Entry[] };
+export interface Sweep {
+  at: number;
+  via: Via;
+  entries: Entry[];
+}
 
 export function upsert(archive: readonly Entry[], added: readonly Entry[]): Entry[] {
   const byUrl = new Map<string, Entry>();

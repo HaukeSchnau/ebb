@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vite-plus/test";
-import { remember, returned, suggest, type Archived, type Dismissed } from "../src/learn.ts";
-import { DAY, HOUR } from "../src/rules.ts";
+import { remember, returned, suggest, type Archived, type Dismissed } from "#/learn.ts";
+import { DAY, HOUR } from "#/rules.ts";
 
 const now = Date.parse("2026-10-20T12:00:00Z");
 const twelve = 12 * HOUR;

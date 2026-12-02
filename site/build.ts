@@ -18,14 +18,14 @@ import {
 
 const out = "dist-site";
 
-type Page = {
+interface Page {
   id: PageId;
   locale: Locale;
   title: string;
   description: string;
   main: string;
   demo?: boolean;
-};
+}
 
 const chrome = {
   skip: { en: "Skip to content", de: "Zum Inhalt" },

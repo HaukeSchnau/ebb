@@ -1,8 +1,10 @@
 {
-  "extends": "@schnau/tsconfig",
+  "extends": "@schnau/tsconfig/effect",
   "compilerOptions": {
     "lib": ["ESNext", "DOM", "DOM.Iterable"],
-    "types": ["chrome", "bun"]
+    "types": ["chrome", "bun"],
+    // package.json `imports` for Bun, which runs site/ and e2e/ and doesn't resolve them (1.4.4).
+    "paths": { "#/*": ["./src/*"] }
   },
   "include": ["src", "test", "e2e", "site", "alchemy.run.ts", "vite.config.ts"]
 }

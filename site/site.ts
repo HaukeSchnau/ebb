@@ -1,4 +1,4 @@
-import type { Locale } from "../src/text.ts";
+import type { Locale } from "#/text.ts";
 
 export type { Locale };
 
