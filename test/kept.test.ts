@@ -1,6 +1,6 @@
 import { expect, test } from "vite-plus/test";
-import { follow, keep, keptIds, rematch } from "../src/kept.ts";
-import { DAY, HOUR } from "../src/rules.ts";
+import { follow, keep, keptIds, rematch } from "#/kept.ts";
+import { DAY, HOUR } from "#/rules.ts";
 
 const now = Date.parse("2026-10-20T12:00:00Z");
 

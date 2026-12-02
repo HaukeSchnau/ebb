@@ -11,9 +11,14 @@ export type Request =
   | { type: "accept"; suggestion: Suggestion }
   | { type: "dismiss"; suggestion: Suggestion };
 
-export type Cleared = { at: number; count: number };
+export interface Cleared {
+  at: number;
+  count: number;
+}
 
-type Replies = { "clear-window": Cleared | null };
+interface Replies {
+  "clear-window": Cleared | null;
+}
 
 export type Reply<R extends Request> = R["type"] extends keyof Replies ? Replies[R["type"]] : void;
 

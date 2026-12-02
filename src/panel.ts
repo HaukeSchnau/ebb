@@ -32,8 +32,6 @@ let site: string | undefined;
 let rows: Entry[] = [];
 let selected: string | undefined;
 
-// ---------------------------------------------------------------- archive
-
 const midnight = (time: number) => new Date(time).setHours(0, 0, 0, 0);
 
 function dayLabel(time: number, now: number): string {
@@ -243,8 +241,6 @@ searchInput.addEventListener("keydown", (event) => {
   }
 });
 
-// ---------------------------------------------------------------- clear and undo
-
 let undoTimer: ReturnType<typeof setTimeout> | undefined;
 
 function showUndo(message: string, action?: { label: string; run: () => void }) {
@@ -282,8 +278,6 @@ clearButton.addEventListener("click", async () => {
     });
   }
 });
-
-// ---------------------------------------------------------------- footer
 
 const remove = (label: string, onclick: () => void) =>
   h("button", { textContent: "×", title: label, onclick });
@@ -409,8 +403,6 @@ protectGroups.addEventListener(
   "change",
   () => void settings.set({ protectGroups: protectGroups.checked }),
 );
-
-// ---------------------------------------------------------------- updates
 
 const timers = new Map<"archive" | "tabs", ReturnType<typeof setTimeout>>();
 

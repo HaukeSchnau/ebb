@@ -4,13 +4,13 @@ export const DAY = 24 * HOUR;
 
 export const THRESHOLDS = [3 * HOUR, 12 * HOUR, DAY, 7 * DAY, 30 * DAY] as const;
 
-export type Rules = {
+export interface Rules {
   thresholdMs: number;
   clock: "present" | "wall";
   protectGroups: boolean;
   protectAudible: boolean;
   keptSites: readonly string[];
-};
+}
 
 export const RULES: Rules = {
   thresholdMs: 12 * HOUR,
@@ -20,7 +20,10 @@ export const RULES: Rules = {
   keptSites: [],
 };
 
-export type Gap = { start: number; end: number };
+export interface Gap {
+  start: number;
+  end: number;
+}
 
 export type TabFacts = Pick<
   chrome.tabs.Tab,
@@ -36,22 +39,22 @@ export type Verdict =
   | { kind: "keep"; idleMs: number; archivesInMs: number }
   | { kind: "archive"; idleMs: number };
 
-export type Assessment<T extends TabFacts> = {
+export interface Assessment<T extends TabFacts> {
   tab: T;
   id: number;
   seen: number;
   firstSighting: boolean;
   verdict: Verdict;
-};
+}
 
 /** What Ebb knows beyond the tabs themselves. */
-export type Memory = {
+export interface Memory {
   now: number;
   gaps: readonly Gap[];
   /** When Ebb saw you leave each tab, by tab id. */
   ebbSaw: Readonly<Record<string, number>>;
   kept: ReadonlySet<number>;
-};
+}
 
 const UNGROUPED = -1;
 const NO_SPLIT = -1;

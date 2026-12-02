@@ -1,6 +1,6 @@
 import { expect, test } from "vite-plus/test";
-import { DAY, HOUR, MINUTE } from "../src/rules.ts";
-import { localeOf, texts } from "../src/text.ts";
+import { DAY, HOUR, MINUTE } from "#/rules.ts";
+import { localeOf, texts } from "#/text.ts";
 
 const now = Date.parse("2026-10-20T12:00:00Z");
 

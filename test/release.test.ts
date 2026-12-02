@@ -1,4 +1,5 @@
 import { expect, test } from "vite-plus/test";
+// oxlint-disable-next-line import/no-relative-parent-imports -- .calder is Calder's own project, outside src/, so `#/` doesn't reach it.
 import { decide, type Status } from "../.calder/decide.ts";
 
 const revision = (crxVersion: string, state?: string) => ({

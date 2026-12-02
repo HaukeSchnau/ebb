@@ -1,12 +1,15 @@
 // The hero's demo: a window of tabs aging under Ebb's default rule, and an archive searched with
 // Ebb's own search, in the page's language. Time here is made up; the buttons move it forward.
-import { search, type Entry } from "../src/archive.ts";
-import { DAY, HOUR, MINUTE, RULES, siteOf } from "../src/rules.ts";
-import { texts } from "../src/text.ts";
-import { element, h } from "../src/ui.ts";
+import { search, type Entry } from "#/archive.ts";
+import { DAY, HOUR, MINUTE, RULES, siteOf } from "#/rules.ts";
+import { texts } from "#/text.ts";
+import { element, h } from "#/ui.ts";
 import type { Locale, Localized } from "./site.ts";
 
-type Site = { url: string; title: string };
+interface Site {
+  url: string;
+  title: string;
+}
 
 type Why = "pinned" | "audible";
 

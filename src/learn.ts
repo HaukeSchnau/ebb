@@ -2,9 +2,18 @@ import type { Via } from "./archive.ts";
 import { DAY, THRESHOLDS, siteOf } from "./rules.ts";
 
 /** One archived tab, and when its URL was open again, if it was. */
-export type Archived = { url: string; at: number; via: Via; thresholdMs: number; back?: number };
+export interface Archived {
+  url: string;
+  at: number;
+  via: Via;
+  thresholdMs: number;
+  back?: number;
+}
 
-export type Dismissed = { thresholdUntil: number; sites: readonly string[] };
+export interface Dismissed {
+  thresholdUntil: number;
+  sites: readonly string[];
+}
 
 export type Suggestion =
   | { kind: "threshold"; from: number; to: number; returned: number; total: number }

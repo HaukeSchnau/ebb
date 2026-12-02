@@ -5,9 +5,16 @@ import { DAY } from "./rules.ts";
  * remembers its URL. After a restart it waits without an id until a tab with that URL shows up,
  * for at most a day.
  */
-export type KeptTab = { url: string; id?: number; lostAt?: number };
+export interface KeptTab {
+  url: string;
+  id?: number;
+  lostAt?: number;
+}
 
-type Tab = { id: number; url: string };
+interface Tab {
+  id: number;
+  url: string;
+}
 
 const WAIT = DAY;
 

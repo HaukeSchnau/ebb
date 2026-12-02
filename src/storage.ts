@@ -4,21 +4,24 @@ import type { Archived, Dismissed } from "./learn.ts";
 import { EMPTY_LEDGER, type Ledger } from "./ledger.ts";
 import { RULES, type Rules } from "./rules.ts";
 
-export type Local = {
+export interface Local {
   archive: Entry[];
   ledger: Ledger;
   unseen: number;
   keptTabs: KeptTab[];
   history: Archived[];
   dismissed: Dismissed;
-};
+}
 
 export type Settings = Pick<Rules, "thresholdMs" | "protectGroups" | "keptSites">;
 
 // storage.session clears on browser restart, the same moment tab ids reset.
-type Session = { ebbSaw: Record<string, number>; activeByWindow: Record<string, number> };
+interface Session {
+  ebbSaw: Record<string, number>;
+  activeByWindow: Record<string, number>;
+}
 
-function area<S extends Record<string, unknown>>(storage: chrome.storage.StorageArea, defaults: S) {
+function area<S extends object>(storage: chrome.storage.StorageArea, defaults: S) {
   return {
     get: <K extends keyof S & string>(...keys: K[]) => {
       // Each key with its default, so a missing item reads as the default.

@@ -1,3 +1,4 @@
+import { Preset } from "@schnau/oxlint";
 import { defineConfig } from "vite-plus";
 
 export default defineConfig({
@@ -6,78 +7,33 @@ export default defineConfig({
   // once that package resolves without the link.
   tsconfig: "tsconfig.json",
   fmt: {
-    ignorePatterns: [
-      // Vendored as upstream wrote it, so the next update is a plain copy.
-      "tools/oxlint/anti-slop/**",
-    ],
     sortPackageJson: {},
   },
   lint: {
-    ignorePatterns: [
-      // Calder's own TypeScript project, with a tsconfig package the root doesn't install.
-      ".calder",
-      // Vendored as upstream wrote it; upstream lints and tests it.
-      "tools/oxlint/anti-slop",
+    extends: [
+      Preset.base({
+        // The browser test is a script that reads which Chromium to drive from its environment.
+        configModules: ["e2e/extension.ts"],
+      }),
+      // The extension's modules load in Chrome unbundled, so only the website's stack is Effect code.
+      Preset.effect({ files: ["alchemy.run.ts"] }),
     ],
-    plugins: ["eslint", "import", "oxc", "typescript", "unicorn"],
-    jsPlugins: [
-      { name: "anti-slop", specifier: "./tools/oxlint/anti-slop/index.ts" },
-      { name: "anti-slop-effect", specifier: "./tools/oxlint/anti-slop/effect/index.ts" },
-    ],
-    categories: {
-      correctness: "error",
-      perf: "error",
-      suspicious: "error",
-    },
+    ignorePatterns: [...Preset.ignorePatterns],
     rules: {
-      "eslint/eqeqeq": "error",
-      "typescript/consistent-type-imports": "error",
-      "typescript/no-explicit-any": "error",
-      "typescript/no-non-null-assertion": "error",
-      "unicorn/prefer-node-protocol": "error",
-
-      "oxc/no-accumulating-spread": "error",
-      "anti-slop/no-array-filter-map": "error",
-      "anti-slop/no-reduce-accumulator-copy": "error",
-      "anti-slop/no-chained-type-assertions": "error",
-      "anti-slop/no-conditional-empty-object-spread": "error",
-      "anti-slop/no-known-value-widening": "error",
-      "anti-slop/no-module-mocking": "error",
-      "anti-slop/no-object-parameters": "error",
-      "anti-slop/no-reflect-apply": "error",
-      "anti-slop/no-reflect-get": "error",
-      "anti-slop/no-shape-in-symbol-names": "error",
-      "anti-slop/no-unknown-parameters": "error",
-      "anti-slop/no-unknown-returns": "error",
-      "anti-slop/no-unknown-type-aliases": "error",
-      "anti-slop/no-unsafe-dictionary-type": "error",
-      "anti-slop/no-widen-then-assert": "error",
-      "anti-slop/require-readable-spacing": "error",
-      "anti-slop/require-safety-comment-for-type-assertion": "error",
-      "anti-slop-effect/no-manual-effect-error-tag": "error",
-      "anti-slop-effect/no-manual-tag-comparison": "error",
-      "anti-slop-effect/no-manual-tagged-construction": "error",
-      "anti-slop-effect/no-service-constructor-imports": "error",
-      "anti-slop-effect/prefer-effect-match": "error",
-
-      // Each await in a loop here is sequential on purpose: polling until a deadline, opening tabs
-      // in order, reopening a sweep in its tab order, closing tabs one by one (6 findings).
-      // https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-await-in-loop.html
-      "eslint/no-await-in-loop": "off",
-
-      // Small immutable updates of a tab, an entry or a kept tab read better as spreads than as
-      // mutation (4 findings).
-      // https://oxc.rs/docs/guide/usage/linter/rules/oxc/no-map-spread.html
-      "oxc/no-map-spread": "off",
-
-      // Both remaining checks narrow values without a schema: chrome.storage's change event types
-      // newValue as unknown, and text.ts mixes phrases with functions (2 findings).
-      // https://github.com/dmmulroy/anti-slop/blob/63dbb09/src/rules/no-runtime-typeof.ts
+      // Both checks narrow values no schema decodes: chrome.storage's change event types newValue as
+      // unknown, and text.ts mixes phrases with functions. Unbundled, the extension can't import
+      // Effect Schema (2 findings).
+      // https://github.com/dmmulroy/anti-slop/blob/13909c9/src/rules/no-runtime-typeof.ts
       "anti-slop/no-runtime-typeof": "off",
     },
-    options: {
-      typeAware: true,
-      typeCheck: true,
-    },
+    overrides: [
+      {
+        // The extension and its scripts run without Effect, so they report a defect by throwing: a
+        // page missing an element, a phrase text.ts lacks, a failed message to the background, a
+        // failed browser check or demo build (9 findings).
+        files: ["src/**", "e2e/**", "site/**"],
+        rules: { "schnau/no-throwing-errors": "off" },
+      },
+    ],
   },
 });

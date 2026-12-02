@@ -1,14 +1,5 @@
 import { describe, expect, test } from "vite-plus/test";
-import {
-  HOUR,
-  MINUTE,
-  RULES,
-  age,
-  assess,
-  seenAt,
-  type Memory,
-  type TabFacts,
-} from "../src/rules.ts";
+import { HOUR, MINUTE, RULES, age, assess, seenAt, type Memory, type TabFacts } from "#/rules.ts";
 
 const at = (iso: string) => Date.parse(iso);
 const now = at("2026-10-12T09:30:00Z");

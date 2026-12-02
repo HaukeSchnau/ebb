@@ -1,15 +1,13 @@
 // Loads a built Ebb into Chromium and uses it the way a person would: install, Clear window and
-// undo, a sweep that spares a kept tab, the panel's search and keys, and returning to a URL.
-// It also checks the layout bugs 0.4.0 shipped with, and saves screenshots.
+// undo, a sweep that spares a kept tab, the panel's search and keys, and returning to a URL. It
+// also checks the layout bugs 0.4.0 shipped with, saves screenshots, and exits 1 when a check fails.
 //
 //   bun e2e/extension.ts <dist> [out]
-//
-// Exits 1 when a check fails.
 import { launch, TargetType, type Page } from "puppeteer-core";
 import { mkdirSync, mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import type { Local } from "../src/storage.ts";
+import type { Local } from "#/storage.ts";
 
 const [distArg, outArg = "e2e/out"] = process.argv.slice(2);
 
@@ -123,7 +121,7 @@ try {
     return page;
   };
 
-  // ------------------------------------------------------------------ install
+  // Install
   const welcome = await until(
     async () => (await browser.pages()).find((p) => p.url().endsWith("/welcome.html")),
     10_000,
@@ -157,7 +155,7 @@ try {
   check("the threshold picker starts at 12 hours", picked.join() === "12 hours", picked.join());
   await welcome.screenshot({ path: join(out, "welcome.png"), fullPage: true });
 
-  // ------------------------------------------------------------------ Clear window and bring them back
+  // Clear window and bring them back
   for (const name of ["a", "b", "c", "d"]) await open(name);
   await welcome.bringToFront();
   await welcome.click("#clear");
@@ -195,7 +193,7 @@ try {
     store.history.filter((a) => a.via === "clear" && a.back).length === 4,
   );
 
-  // ------------------------------------------------------------------ a sweep that spares a kept tab
+  // A sweep that spares a kept tab
   const keptId = await worker.evaluate(async () => {
     const [b] = await chrome.tabs.query({ title: "Page b" });
 
@@ -232,7 +230,6 @@ try {
     store.history.some((a) => a.via === "auto"),
   );
 
-  // ------------------------------------------------------------------ the panel
   const panel = await browser.newPage();
   watch(panel, "panel");
   await panel.setViewport({ width: 380, height: 720 });
@@ -286,7 +283,7 @@ try {
 
   check("Shift+Delete forgets the selected entry", forgotten === true, first ?? "");
 
-  // ------------------------------------------------------------------ coming back to a URL by hand
+  // Coming back to a URL by hand
   const remaining = (await local()).archive[0];
 
   if (remaining) {
@@ -304,7 +301,7 @@ try {
     check("opening an archived URL by hand takes it out and counts a return", counted === true);
   }
 
-  // ------------------------------------------------------------------ Clear window from the panel, then undo
+  // Clear window from the panel, then undo
   for (const name of ["x", "y"]) await open(name);
   await panel.bringToFront();
   await panel.click("#clear");
