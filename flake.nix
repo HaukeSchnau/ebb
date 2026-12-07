@@ -4,7 +4,7 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     projects-sdk = {
-      url = "github:HaukeSchnau/projects-sdk/v0.1.0";
+      url = "github:HaukeSchnau/projects-sdk/v0.5.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
