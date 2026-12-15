@@ -1,0 +1,4 @@
+[install]
+# A release installs once it is a day old. The excluded packages install the day they come out.
+minimumReleaseAge = 86400
+minimumReleaseAgeExcludes = ["@schnau/tsconfig", "@schnau/oxlint"]
