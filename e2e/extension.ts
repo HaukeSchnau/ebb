@@ -102,11 +102,15 @@ try {
 
   if (!worker) throw new Error("the service worker has no worker");
   const extension = new URL(workerTarget.url()).host;
-  worker.on("console", (m) => void (m.type() === "error" && errors.push(`worker: ${m.text()}`)));
+  worker.on("console", (m) => {
+    if (m.type() === "error") errors.push(`worker: ${m.text()}`);
+  });
 
   const watch = (page: Page, name: string) => {
     page.on("pageerror", (e) => errors.push(`${name}: ${String(e)}`));
-    page.on("console", (m) => void (m.type() === "error" && errors.push(`${name}: ${m.text()}`)));
+    page.on("console", (m) => {
+      if (m.type() === "error") errors.push(`${name}: ${m.text()}`);
+    });
   };
 
   const titles = () =>
