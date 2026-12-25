@@ -59,8 +59,6 @@ const website = {
 export default Calder.project({
   rules: [
     On.pullRequest([...gate, e2e]),
-    On.preview(Alchemy.preview(website, { url: (_pr, outputs) => outputs.url, after: [...gate] })),
-    On.pullRequestClosed([Alchemy.destroy(website)]),
     On.push("main", [release, Alchemy.deploy(website, { stage: "prod", after: [...gate] })]),
   ],
 });
